@@ -1,0 +1,58 @@
+name: rust
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/rust/**", "data/**", "docs/spec/**", ".github/workflows/rust.yml"]
+  pull_request:
+    paths: ["packages/rust/**", "data/**", "docs/spec/**", ".github/workflows/rust.yml"]
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: rust ${{ matrix.rust }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ["1.80", stable]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: packages/rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: toolchain
+        run: |
+          rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt
+          rustup override set ${{ matrix.rust }}
+
+      - name: port data copy is in sync
+        working-directory: .
+        run: python tools/sync_data.py --check rust
+
+      - name: rustfmt
+        if: runner.os == 'Linux' && matrix.rust == 'stable'
+        run: cargo fmt --check
+
+      - name: clippy
+        if: matrix.rust == 'stable'
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: unit tests
+        run: cargo test
+
+      - name: conformance (packaged vectors)
+        run: cargo run --example conformance -- --data data
+
+      - name: conformance (repository vectors)
+        run: cargo run --example conformance -- --data ../../data

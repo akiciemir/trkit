@@ -1,0 +1,37 @@
+name: release-php
+
+on:
+  push:
+    tags: ["php-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: :mbstring, :intl
+          coverage: none
+
+      - name: unit and property tests
+        working-directory: packages/php
+        run: php tests/run.php
+
+      - name: conformance
+        working-directory: packages/php
+        run: php conformance/run.php
+
+      # Packagist reads the root composer.json and takes versions from plain
+      # vX.Y.Z tags, so php-vX.Y.Z is mirrored to vX.Y.Z on the same commit.
+      - name: tag vX.Y.Z for Packagist
+        run: |
+          git tag "v${GITHUB_REF_NAME#php-v}" "$GITHUB_SHA"
+          git push origin "v${GITHUB_REF_NAME#php-v}"

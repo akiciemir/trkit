@@ -1,0 +1,55 @@
+name: js
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/js/**", "data/**", "docs/spec/**", ".github/workflows/js.yml"]
+  pull_request:
+    paths: ["packages/js/**", "data/**", "docs/spec/**", ".github/workflows/js.yml"]
+
+concurrency:
+  group: js-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: node ${{ matrix.node-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: packages/js
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: port data copy is in sync
+        working-directory: .
+        run: python tools/sync_data.py --check js
+
+      - name: embedded data is current
+        shell: bash
+        run: |
+          node scripts/embed-data.cjs
+          git diff --exit-code -- src/data.cjs
+
+      - name: unit tests
+        run: npm test
+
+      - name: conformance (packaged vectors)
+        run: npm run conformance
+
+      - name: conformance (repository vectors)
+        run: node conformance/run.mjs --data ../../data

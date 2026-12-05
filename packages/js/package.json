@@ -1,0 +1,49 @@
+{
+  "name": "trkit-aea",
+  "version": "0.5.0",
+  "description": "Turkish text hygiene for JavaScript: Turkish casing, normalization, noun suffixes, and search keys. Zero runtime dependencies.",
+  "keywords": [
+    "turkish",
+    "turkce",
+    "i18n",
+    "text",
+    "lowercase",
+    "casefold",
+    "slug",
+    "suffix",
+    "search",
+    "normalization"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akiciemir/trkit.git",
+    "directory": "packages/js"
+  },
+  "type": "commonjs",
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE-deasciify.txt"
+  ],
+  "scripts": {
+    "embed": "node scripts/embed-data.cjs",
+    "test": "node --test",
+    "conformance": "node conformance/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

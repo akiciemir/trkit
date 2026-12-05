@@ -1,0 +1,21 @@
+# Python
+*.py[cod]
+.eggs/
+build/
+.coverage
+htmlcov/
+
+# Node (JS port)
+
+# Go
+*.test
+
+# Java
+
+# PHP
+vendor/
+
+# Benchmark / corpus scratch (never committed, see docs/PLAN.md 10.1)
+bench/_cache/
+*.parquet
+# Rust

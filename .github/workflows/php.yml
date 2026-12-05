@@ -1,0 +1,57 @@
+name: php
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/php/**", "data/**", "docs/spec/**", ".github/workflows/php.yml"]
+  pull_request:
+    paths: ["packages/php/**", "data/**", "docs/spec/**", ".github/workflows/php.yml"]
+
+concurrency:
+  group: php-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: php ${{ matrix.php-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.2", "8.3", "8.4"]
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: packages/php
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # mbstring and intl are disabled on purpose: the port must not depend on them.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: :mbstring, :intl
+          coverage: none
+          tools: composer
+
+      - name: port data copy is in sync
+        working-directory: .
+        run: python tools/sync_data.py --check php
+
+      - name: composer.json is valid
+        working-directory: .
+        run: composer validate --no-check-lock
+
+      - name: unit and property tests
+        run: php tests/run.php
+
+      - name: conformance (packaged vectors)
+        run: php conformance/run.php
+
+      - name: conformance (repository vectors)
+        run: php conformance/run.php --data ../../data

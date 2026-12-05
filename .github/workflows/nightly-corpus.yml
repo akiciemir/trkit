@@ -1,0 +1,30 @@
+name: nightly-corpus
+
+# Nightly suffix-accuracy measurement against tr.wiktionary.org (PLAN section 10).
+# Never runs on pull requests; nothing is committed, accuracy.json is uploaded as an artifact.
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suffix-accuracy:
+    name: suffix accuracy vs tr.wiktionary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: measure suffix accuracy (full dump)
+        run: python -X utf8 tools/gen_wikipedia.py --dump --out accuracy.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accuracy
+          path: accuracy.json

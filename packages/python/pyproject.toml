@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trkit-aea"
+version = "0.5.0"
+description = "Turkish text hygiene for programmers: correct casing, normalization, slugging and search keys. Zero runtime dependencies."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+keywords = ["turkish", "turkce", "case", "lowercase", "slug", "normalize", "unicode", "search"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Natural Language :: Turkish",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/akiciemir/trkit"
+Repository = "https://github.com/akiciemir/trkit"
+Issues = "https://github.com/akiciemir/trkit/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.11", "ruff>=0.6", "hypothesis>=6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trkit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/trkit", "tests", "conformance"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/trkit/_snowball"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src/trkit"]
+
+[[tool.mypy.overrides]]
+module = "trkit._snowball.*"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "trkit._stem"
+disallow_untyped_calls = false
