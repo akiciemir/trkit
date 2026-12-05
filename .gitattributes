@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.go text eol=lf
+*.java text eol=lf
+*.php text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
+LICENSE text eol=lf

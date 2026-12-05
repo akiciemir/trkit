@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: python ${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: data manifest is current
+        run: python tools/gen_manifest.py --check
+
+      - name: port data copy is in sync
+        run: python tools/sync_data.py --check
+
+      - name: install the package
+        run: python -m pip install ./packages/python
+
+      - name: unit tests
+        run: python -m unittest discover -s packages/python/tests -v
+
+      - name: conformance
+        run: python packages/python/conformance/run.py
+
+  lint:
+    name: ruff + mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: install tools
+        run: python -m pip install --upgrade pip ruff mypy
+
+      - name: ruff
+        working-directory: packages/python
+        run: ruff check src tests conformance
+
+      - name: mypy
+        working-directory: packages/python
+        run: mypy
+
+  build:
+    name: wheel + sdist
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: build
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-python
+          path: packages/python/dist/
