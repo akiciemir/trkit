@@ -1,0 +1,25 @@
+{
+  "spec": "1.0.0",
+  "unicode": "16.0.0",
+  "module": "tokenize",
+  "note": "tokenize() contract (spec 07): [text, start, end, kind], code point offsets.",
+  "cases": [
+    {"fn": "tokenize", "in": "", "out": []},
+    {"fn": "tokenize", "in": "   ", "out": []},
+    {"fn": "tokenize", "in": "İstanbul'da 1.000,50 TL harcadık.", "out": [["İstanbul'da", 0, 11, "word"], ["1.000,50", 12, 20, "number"], ["TL", 21, 23, "word"], ["harcadık", 24, 32, "word"], [".", 32, 33, "punct"]]},
+    {"fn": "tokenize", "in": "2026'da %50 indirim!", "out": [["2026'da", 0, 7, "number"], ["%", 8, 9, "punct"], ["50", 9, 11, "number"], ["indirim", 12, 19, "word"], ["!", 19, 20, "punct"]]},
+    {"fn": "tokenize", "in": "e-posta: ali@ornek.com.tr", "out": [["e", 0, 1, "word"], ["-", 1, 2, "punct"], ["posta", 2, 7, "word"], [":", 7, 8, "punct"], ["ali", 9, 12, "word"], ["@", 12, 13, "punct"], ["ornek", 13, 18, "word"], [".", 18, 19, "punct"], ["com", 19, 22, "word"], [".", 22, 23, "punct"], ["tr", 23, 25, "word"]]},
+    {"fn": "tokenize", "in": "3. sınıf, 3,14 ve 1.2.3", "out": [["3", 0, 1, "number"], [".", 1, 2, "punct"], ["sınıf", 3, 8, "word"], [",", 8, 9, "punct"], ["3,14", 10, 14, "number"], ["ve", 15, 17, "word"], ["1.2.3", 18, 23, "number"]]},
+    {"fn": "tokenize", "in": "H2O ve 5inci kat", "out": [["H2O", 0, 3, "word"], ["ve", 4, 6, "word"], ["5inci", 7, 12, "word"], ["kat", 13, 16, "word"]]},
+    {"fn": "tokenize", "in": "Ankara’nın başkenti", "out": [["Ankara’nın", 0, 10, "word"], ["başkenti", 11, 19, "word"]]},
+    {"fn": "tokenize", "in": "kel\u00adime\u200b son", "out": [["kel\u00adime", 0, 7, "word"], ["son", 9, 12, "word"]]},
+    {"fn": "tokenize", "in": "\u200bbaşta görünmez", "out": [["başta", 1, 6, "word"], ["görünmez", 7, 15, "word"]]},
+    {"fn": "tokenize", "in": "Dr. Ayşe Öztürk (Prof.) geldi...", "out": [["Dr", 0, 2, "word"], [".", 2, 3, "punct"], ["Ayşe", 4, 8, "word"], ["Öztürk", 9, 15, "word"], ["(", 16, 17, "punct"], ["Prof", 17, 21, "word"], [".", 21, 22, "punct"], [")", 22, 23, "punct"], ["geldi", 24, 29, "word"], [".", 29, 30, "punct"], [".", 30, 31, "punct"], [".", 31, 32, "punct"]]},
+    {"fn": "tokenize", "in": "a.b a,b 1.b a'1", "out": [["a", 0, 1, "word"], [".", 1, 2, "punct"], ["b", 2, 3, "word"], ["a", 4, 5, "word"], [",", 5, 6, "punct"], ["b", 6, 7, "word"], ["1", 8, 9, "number"], [".", 9, 10, "punct"], ["b", 10, 11, "word"], ["a'1", 12, 15, "word"]]},
+    {"fn": "tokenize", "in": "x' 'y ''", "out": [["x", 0, 1, "word"], ["'", 1, 2, "punct"], ["'", 3, 4, "punct"], ["y", 4, 5, "word"], ["'", 6, 7, "punct"], ["'", 7, 8, "punct"]]},
+    {"fn": "tokenize", "in": "Ğ ğ İ ı Ş ş", "out": [["Ğ", 0, 1, "word"], ["ğ", 2, 3, "word"], ["İ", 4, 5, "word"], ["ı", 6, 7, "word"], ["Ş", 8, 9, "word"], ["ş", 10, 11, "word"]]},
+    {"fn": "tokenize", "in": "tab\tve\nsatır", "out": [["tab", 0, 3, "word"], ["ve", 4, 6, "word"], ["satır", 7, 12, "word"]]},
+    {"fn": "tokenize", "in": "emoji 😀 burada", "out": [["emoji", 0, 5, "word"], ["😀", 6, 7, "punct"], ["burada", 8, 14, "word"]]},
+    {"fn": "tokenize", "in": "çift  boşluk", "out": [["çift", 0, 4, "word"], ["boşluk", 6, 12, "word"]]}
+  ]
+}
