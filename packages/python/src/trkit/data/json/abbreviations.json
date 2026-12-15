@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "spec": "1.0.0",
+ "abbr": {
+  "TBMM": "tebe emme emme",
+  "NATO": "nato",
+  "ABD": "amerikan birleşik devletleri",
+  "TC": "tebe ce",
+  "Dr": "doktor",
+  "Prof": "profesör",
+  "Ç": "çe",
+  "Ö": "ö"
+ }
+}

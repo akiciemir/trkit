@@ -1,0 +1,56 @@
+name: csharp
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/csharp/**", "data/**", "docs/spec/**", ".github/workflows/csharp.yml"]
+  pull_request:
+    paths: ["packages/csharp/**", "data/**", "docs/spec/**", ".github/workflows/csharp.yml"]
+
+concurrency:
+  group: csharp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  csharp:
+    name: dotnet ${{ matrix.dotnet }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        dotnet: ["8.0.x", "10.0.x"]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: packages/csharp
+    env:
+      DOTNET_ROLL_FORWARD: LatestMajor
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: port data copy is in sync
+        working-directory: .
+        run: python tools/sync_data.py --check
+
+      - name: unit and property tests
+        run: dotnet test tests -c Release
+
+      - name: conformance (packaged vectors)
+        run: dotnet run --project conformance -c Release -- --data data
+
+      - name: conformance (repository vectors)
+        run: dotnet run --project conformance -c Release -- --data ../../data
+
+      - name: pack
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet pack src/TrKit -c Release -o ../../build/nupkg

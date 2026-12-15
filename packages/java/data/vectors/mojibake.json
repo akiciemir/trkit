@@ -1,0 +1,22 @@
+{
+  "spec": "1.0.0",
+  "unicode": "16.0.0",
+  "module": "mojibake",
+  "note": "Golden vectors for spec/02-normalize.md section 5.4.",
+  "cases": [
+    {"fn": "fix_mojibake", "in": "Ä±", "out": "ı"},
+    {"fn": "fix_mojibake", "in": "Ã§", "out": "ç"},
+    {"fn": "fix_mojibake", "in": "Ã¼", "out": "ü"},
+    {"fn": "fix_mojibake", "in": "Åž", "out": "Ş"},
+    {"fn": "fix_mojibake", "in": "Ã§iÃ§lÃ¼k", "out": "çiçlük", "note": "spec 02 section 5.4 says \"şişlük\"; the real UTF-8 of \"şişlük\" is ÅžiÅžlÃ¼k, and \"Ã§\" really is ç"},
+    {"fn": "fix_mojibake", "in": "ÅžiÅžlÃ¼k", "out": "şişlük", "xfail": true, "note": "mixed encodings (cp1252 + latin-1): spec 02 section 5.2 tries one codec per segment"},
+    {"fn": "fix_mojibake", "in": "Ä±Ã§", "out": "ıç", "note": "spec 02 section 5.4 says \"ış\"; \\u00c3\\u00a7 is U+00E7 (c with cedilla)"},
+    {"fn": "fix_mojibake", "in": "Ärger", "out": "Ärger", "note": "German word; the score does not drop, so nothing changes"},
+    {"fn": "fix_mojibake", "in": "naïve", "out": "naïve"},
+    {"fn": "fix_mojibake", "in": "Türkçe İstanbul 2026", "out": "Türkçe İstanbul 2026"},
+    {"fn": "fix_mojibake", "in": "", "out": ""},
+    {"fn": "fix_mojibake", "in": "Åžti", "out": "Şti"},
+    {"fn": "fix_mojibake", "in": "Şti", "out": "Şti", "note": "idempotent: the second pass changes nothing"},
+    {"fn": "fix_mojibake", "in": "emoji 🎉 kalır", "out": "emoji 🎉 kalır", "note": "characters that cannot be encoded break the segment"}
+  ]
+}

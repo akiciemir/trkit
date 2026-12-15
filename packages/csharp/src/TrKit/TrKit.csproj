@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>TrKit</RootNamespace>
+    <AssemblyName>TrKit</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <PackageId>TrKit</PackageId>
+    <Version>0.5.0</Version>
+    <Authors>akiciemir</Authors>
+    <Description>Turkish text hygiene: correct I/ı casing, cleaning, ASCII folding, slugs, mojibake repair, noun suffixes, number readings, tokenizing, Snowball stemming, deasciifying and search keys. Same spec and test vectors as the Python, Go, JS, PHP, Java and Rust ports.</Description>
+    <PackageTags>turkish;turkce;lowercase;uppercase;casing;slug;normalize;mojibake;stemmer;deasciify;search;nlp</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/akiciemir/trkit</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/akiciemir/trkit</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\json\*.json" LogicalName="TrKit.data.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\..\data\MANIFEST.json" LogicalName="TrKit.data.MANIFEST.json" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE-deasciify.txt" Pack="true" PackagePath="\" />
+    <None Include="Snowball\LICENSE-snowball.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
