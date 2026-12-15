@@ -1,0 +1,28 @@
+name: meilisearch
+
+# PLAN §12 W5 acceptance: real index, ASCII query "ISIK" finds "ışık" via trkit.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # weekly, Monday 03:00 UTC
+
+env:
+  MEILI_MASTER_KEY: ${{ secrets.MEILI_MASTER_KEY || 'meili-master-key-ci' }}
+
+jobs:
+  w5-check:
+    runs-on: ubuntu-latest
+    services:
+      meilisearch:
+        image: getmeili/meilisearch:v1.12.0 # pinned
+        env:
+          MEILI_MASTER_KEY: ${{ env.MEILI_MASTER_KEY }}
+        ports:
+          - 7700:7700
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run meili_check
+        run: python -X utf8 tools/bench/meili_check.py --url http://127.0.0.1:7700 --key "${{ env.MEILI_MASTER_KEY }}"

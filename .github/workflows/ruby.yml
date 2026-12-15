@@ -1,0 +1,60 @@
+name: ruby
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["packages/ruby/**", "data/**", "docs/spec/**", "tools/gen_ruby_snowball.py", ".github/workflows/ruby.yml"]
+  pull_request:
+    paths: ["packages/ruby/**", "data/**", "docs/spec/**", "tools/gen_ruby_snowball.py", ".github/workflows/ruby.yml"]
+
+concurrency:
+  group: ruby-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ruby:
+    name: ruby ${{ matrix.ruby-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.1", "3.2", "3.3", "3.4"]
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: packages/ruby
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+
+      - name: port data copy is in sync
+        working-directory: .
+        run: python tools/sync_data.py --check ruby
+
+      - name: generated stemmer is up to date
+        if: runner.os == 'Linux'
+        working-directory: .
+        shell: bash
+        run: |
+          python tools/gen_ruby_snowball.py
+          git diff --exit-code packages/ruby/lib/trkit/snowball/turkish_stemmer.rb
+
+      - name: unit and property tests
+        run: ruby -w test/test_trkit.rb
+
+      - name: conformance (packaged vectors)
+        run: ruby conformance/run.rb
+
+      - name: conformance (repository vectors)
+        run: ruby conformance/run.rb --data ../../data
+
+      - name: gem builds
+        run: gem build trkit.gemspec

@@ -1,0 +1,1226 @@
+{
+ "schema": 1,
+ "spec": "1.0.0",
+ "words": {
+  "ad": {
+   "gen": "adı",
+   "dat": "ada",
+   "abl": "addan",
+   "loc": "adda",
+   "acc": "adı",
+   "plur": "adlar"
+  },
+  "at": {
+   "gen": "atı",
+   "dat": "ata",
+   "abl": "attan",
+   "loc": "atta",
+   "acc": "atı",
+   "plur": "atlar"
+  },
+  "iç": {
+   "gen": "içi",
+   "dat": "içe",
+   "abl": "içten",
+   "loc": "içte",
+   "acc": "içi",
+   "plur": "içler"
+  },
+  "uç": {
+   "gen": "ucun",
+   "dat": "uca",
+   "abl": "uçtan",
+   "loc": "uçta",
+   "acc": "ucu",
+   "plur": "uçlar"
+  },
+  "saç": {
+   "gen": "saçı",
+   "dat": "saça",
+   "abl": "saçtan",
+   "loc": "saçta",
+   "acc": "saçı",
+   "plur": "saçlar"
+  },
+  "aç": {
+   "gen": "açı",
+   "dat": "aça",
+   "abl": "açtan",
+   "loc": "açta",
+   "acc": "açı",
+   "plur": "açlar"
+  },
+  "ip": {
+   "gen": "ipi",
+   "dat": "ipe",
+   "abl": "ipten",
+   "loc": "ipte",
+   "acc": "ipi",
+   "plur": "ipler"
+  },
+  "koç": {
+   "gen": "koçu",
+   "dat": "koça",
+   "abl": "koçtan",
+   "loc": "koçta",
+   "acc": "koçu",
+   "plur": "koçlar"
+  },
+  "top": {
+   "gen": "topu",
+   "dat": "topa",
+   "abl": "toptan",
+   "loc": "topta",
+   "acc": "topu",
+   "plur": "toplar"
+  },
+  "rol": {
+   "acc": "rolü",
+   "gen": "rolün",
+   "abl": "rolünden",
+   "plur": "rolleri"
+  },
+  "saat": {
+   "abl": "saatinden",
+   "gen": "saatin",
+   "loc": "saatte",
+   "acc": "saati"
+  },
+  "kalp": {
+   "gen": "kalbi",
+   "abl": "kalbi",
+   "loc": "kalbinde",
+   "acc": "kalbi",
+   "plur": "kalpler"
+  },
+  "oğul": {
+   "gen": "oğlu",
+   "dat": "oğula",
+   "abl": "oğuldan",
+   "loc": "oğulda",
+   "acc": "oğlu",
+   "plur": "oğullar"
+  },
+  "omuz": {
+   "gen": "omuzu",
+   "dat": "omuza",
+   "abl": "omuzdan",
+   "loc": "omuzda",
+   "acc": "omuzu",
+   "plur": "omuzlar"
+  },
+  "burun": {
+   "gen": "burnun",
+   "dat": "burna",
+   "acc": "burnu",
+   "abl": "burundan",
+   "loc": "burunda",
+   "plur": "burunlar"
+  },
+  "boyun": {
+   "gen": "boynu",
+   "dat": "boyna",
+   "acc": "boynu",
+   "plur": "boyunlar"
+  },
+  "alın": {
+   "gen": "alnı",
+   "acc": "alnı"
+  },
+  "karın": {
+   "gen": "karını",
+   "dat": "karına",
+   "acc": "karını"
+  },
+  "göğüs": {
+   "gen": "göğsü",
+   "acc": "göğsü"
+  },
+  "değil": {
+   "gen": "değil"
+  },
+  "göz": {
+   "gen": "gözün",
+   "dat": "göze",
+   "abl": "gözden",
+   "loc": "gözde",
+   "acc": "gözü",
+   "plur": "gözler"
+  },
+  "süt": {
+   "gen": "sütün",
+   "dat": "süte",
+   "abl": "sütten",
+   "loc": "sütte",
+   "acc": "sütü",
+   "plur": "sütler"
+  },
+  "su": {
+   "gen": "suyun",
+   "dat": "suya",
+   "abl": "sudan",
+   "loc": "suda",
+   "acc": "suyu",
+   "plur": "sular"
+  },
+  "y": {
+   "gen": "y"
+  },
+  "ben": {
+   "gen": "benim",
+   "dat": "bana",
+   "abl": "benden",
+   "loc": "bende",
+   "acc": "beni",
+   "plur": "benler"
+  },
+  "sen": {
+   "gen": "senin",
+   "dat": "sana",
+   "abl": "senden",
+   "loc": "sende",
+   "acc": "seni"
+  },
+  "o": {
+   "gen": "onun",
+   "dat": "ona",
+   "abl": "ondan",
+   "loc": "onda",
+   "acc": "onu"
+  },
+  "biz": {
+   "gen": "bizim",
+   "dat": "bize",
+   "abl": "bizden",
+   "loc": "bizde",
+   "acc": "bizi"
+  },
+  "siz": {
+   "gen": "sizin",
+   "dat": "size",
+   "abl": "sizden",
+   "loc": "sizde",
+   "acc": "sizi"
+  },
+  "onlar": {
+   "gen": "onların",
+   "dat": "onlara",
+   "abl": "onlardan",
+   "loc": "onlarda",
+   "acc": "onları"
+  },
+  "ev": {
+   "gen": "evin",
+   "dat": "eve",
+   "abl": "evden",
+   "loc": "evde",
+   "acc": "evi",
+   "plur": "evler"
+  },
+  "araba": {
+   "gen": "arabanın",
+   "dat": "arabaya",
+   "abl": "arabadan",
+   "loc": "arabada",
+   "acc": "arabası",
+   "plur": "arabalar"
+  },
+  "el": {
+   "gen": "elin",
+   "dat": "ele",
+   "abl": "elden",
+   "loc": "elde",
+   "acc": "eli",
+   "plur": "eller"
+  },
+  "gün": {
+   "gen": "günün",
+   "dat": "güne",
+   "abl": "günden",
+   "loc": "günde",
+   "acc": "günü",
+   "plur": "günler"
+  },
+  "yıl": {
+   "gen": "yılın",
+   "dat": "yıla",
+   "abl": "yıldan",
+   "loc": "yılda",
+   "acc": "yılı",
+   "plur": "yıllar"
+  },
+  "dakika": {
+   "gen": "dakikanın",
+   "dat": "dakikaya",
+   "abl": "dakikadan",
+   "loc": "dakikada",
+   "acc": "dakikası",
+   "plur": "dakikalar"
+  },
+  "kitap": {
+   "gen": "kitabın",
+   "dat": "kitaba",
+   "abl": "kitaptan",
+   "loc": "kitapta",
+   "acc": "kitabı",
+   "plur": "kitaplar"
+  },
+  "ağaç": {
+   "gen": "ağacın",
+   "dat": "ağaca",
+   "abl": "ağaçtan",
+   "loc": "ağaçta",
+   "acc": "ağacı",
+   "plur": "ağaçlar"
+  },
+  "çiçek": {
+   "gen": "çiçeğin",
+   "dat": "çiçeğe",
+   "abl": "çiçekten",
+   "loc": "çiçekte",
+   "acc": "çiçeği",
+   "plur": "çiçekler"
+  },
+  "çocuk": {
+   "gen": "çocuğun",
+   "dat": "çocuğa",
+   "abl": "çocuktan",
+   "loc": "çocukta",
+   "acc": "çocuğu",
+   "plur": "çocuklar"
+  },
+  "kedi": {
+   "gen": "kedinin",
+   "dat": "kediye",
+   "abl": "kediden",
+   "loc": "kedide",
+   "acc": "kedisi",
+   "plur": "kediler"
+  },
+  "köpek": {
+   "gen": "köpeğin"
+  },
+  "baba": {
+   "gen": "babanın",
+   "dat": "babaya",
+   "abl": "babadan",
+   "loc": "babada",
+   "acc": "babası",
+   "plur": "babalar"
+  },
+  "anne": {
+   "gen": "annenin",
+   "dat": "anneye",
+   "abl": "anneden",
+   "loc": "annede",
+   "acc": "annesi",
+   "plur": "anneler"
+  },
+  "kadın": {
+   "gen": "kadının",
+   "dat": "kadına",
+   "abl": "kadından",
+   "loc": "kadında",
+   "acc": "kadını",
+   "plur": "kadınlar"
+  },
+  "adam": {
+   "gen": "adamın",
+   "dat": "adama",
+   "abl": "adamdan",
+   "loc": "adamda",
+   "acc": "adamı",
+   "plur": "adamlar"
+  },
+  "insan": {
+   "gen": "insanın",
+   "dat": "insana",
+   "abl": "insandan",
+   "loc": "insanda",
+   "acc": "insanı",
+   "plur": "insanlar"
+  },
+  "mühendis": {
+   "gen": "mühendisin",
+   "dat": "mühendise",
+   "abl": "mühendisten",
+   "loc": "mühendiste",
+   "acc": "mühendisi",
+   "plur": "mühendisler"
+  },
+  "öğretmen": {
+   "gen": "öğretmenin",
+   "dat": "öğretmene",
+   "abl": "öğretmenden",
+   "loc": "öğretmende",
+   "acc": "öğretmeni",
+   "plur": "öğretmenler"
+  },
+  "doktor": {
+   "gen": "doktorun",
+   "dat": "doktora",
+   "abl": "doktordan",
+   "loc": "doktorda",
+   "acc": "doktoru",
+   "plur": "doktorlar"
+  },
+  "şehir": {
+   "gen": "şehrin",
+   "dat": "şehre",
+   "abl": "şehirden",
+   "loc": "şehirde",
+   "acc": "şehri",
+   "plur": "şehirler"
+  },
+  "köy": {
+   "gen": "köyün",
+   "dat": "köye",
+   "abl": "köyden",
+   "loc": "köyde",
+   "acc": "köyü",
+   "plur": "köyler"
+  },
+  "yol": {
+   "gen": "yolun",
+   "dat": "yola",
+   "abl": "yoldan",
+   "loc": "yolda",
+   "acc": "yolu",
+   "plur": "yollar"
+  },
+  "deniz": {
+   "gen": "denizin",
+   "dat": "denize",
+   "abl": "denizden",
+   "loc": "denizde",
+   "acc": "denizi",
+   "plur": "denizler"
+  },
+  "dağ": {
+   "gen": "dağın",
+   "dat": "dağa",
+   "abl": "dağdan",
+   "loc": "dağda",
+   "acc": "dağı",
+   "plur": "dağlar"
+  },
+  "göl": {
+   "gen": "gölün",
+   "dat": "göle",
+   "abl": "gölden",
+   "loc": "gölde",
+   "acc": "gölü",
+   "plur": "göller"
+  },
+  "nehir": {
+   "gen": "nehrin",
+   "dat": "nehre",
+   "abl": "nehirden",
+   "loc": "nehirde",
+   "acc": "nehri",
+   "plur": "nehirler"
+  },
+  "çay": {
+   "gen": "çayın",
+   "dat": "çaya",
+   "abl": "çaydan",
+   "loc": "çayda",
+   "acc": "çayı",
+   "plur": "çaylar"
+  },
+  "kahve": {
+   "gen": "kahvenin",
+   "dat": "kahveye",
+   "abl": "kahveden",
+   "loc": "kahvede",
+   "acc": "kahvesi",
+   "plur": "kahveler"
+  },
+  "elma": {
+   "gen": "elmanın",
+   "dat": "elmaya",
+   "abl": "elmadan",
+   "loc": "elmada",
+   "acc": "elması",
+   "plur": "elmalar"
+  },
+  "armut": {
+   "gen": "armudun",
+   "dat": "armuda",
+   "abl": "armuttan",
+   "loc": "armutta",
+   "acc": "armudu",
+   "plur": "armutlar"
+  },
+  "tuz": {
+   "gen": "tuzun",
+   "dat": "tuza",
+   "abl": "tuzdan",
+   "loc": "tuzda",
+   "acc": "tuzu",
+   "plur": "tuzlar"
+  },
+  "balık": {
+   "gen": "balığın",
+   "dat": "balığa",
+   "abl": "balıktan",
+   "loc": "balıkta",
+   "acc": "balığı",
+   "plur": "balıklar"
+  },
+  "kuş": {
+   "gen": "kuşun",
+   "dat": "kuşa",
+   "abl": "kuştan",
+   "loc": "kuşta",
+   "acc": "kuşu",
+   "plur": "kuşlar"
+  },
+  "bal": {
+   "gen": "balın",
+   "dat": "bala",
+   "abl": "baldan",
+   "loc": "balda",
+   "acc": "balı",
+   "plur": "ballar"
+  },
+  "kan": {
+   "gen": "kanın",
+   "dat": "kana",
+   "abl": "kandan",
+   "loc": "kanda",
+   "acc": "kanı",
+   "plur": "kanlar"
+  },
+  "ekmek": {
+   "gen": "ekmeğin",
+   "dat": "ekmeğe",
+   "abl": "ekmekten",
+   "loc": "ekmekte",
+   "acc": "ekmeği",
+   "plur": "ekmekler"
+  },
+  "oda": {
+   "gen": "odanın",
+   "dat": "odaya",
+   "abl": "odadan",
+   "loc": "odada",
+   "acc": "odası",
+   "plur": "odalar"
+  },
+  "kapı": {
+   "gen": "kapının",
+   "dat": "kapıya",
+   "abl": "kapıdan",
+   "loc": "kapıda",
+   "acc": "kapısı",
+   "plur": "kapılar"
+  },
+  "pencere": {
+   "gen": "pencerenin",
+   "dat": "pencereye",
+   "abl": "pencereden",
+   "loc": "pencerede",
+   "acc": "penceresi",
+   "plur": "pencereler"
+  },
+  "masa": {
+   "gen": "masanın",
+   "dat": "masaya",
+   "abl": "masadan",
+   "loc": "masada",
+   "acc": "masası",
+   "plur": "masalar"
+  },
+  "sandalye": {
+   "gen": "sandalyenin",
+   "dat": "sandalyeye",
+   "abl": "sandalyeden",
+   "loc": "sandalyede",
+   "acc": "sandalyesi",
+   "plur": "sandalyeler"
+  },
+  "yatak": {
+   "gen": "yatağın",
+   "dat": "yatağa",
+   "abl": "yaktan",
+   "loc": "yakta",
+   "acc": "yatağı",
+   "plur": "yataklar"
+  },
+  "dolap": {
+   "gen": "dolabın",
+   "dat": "dolaba",
+   "abl": "dolaptan",
+   "loc": "dolapta",
+   "acc": "dolabı",
+   "plur": "dolaplar"
+  },
+  "ayna": {
+   "gen": "aynanın",
+   "dat": "aynaya",
+   "abl": "aynadan",
+   "loc": "aynada",
+   "acc": "aynası",
+   "plur": "aynalar"
+  },
+  "tava": {
+   "gen": "tavanın",
+   "dat": "tavaya",
+   "abl": "tavadan",
+   "loc": "tavada",
+   "acc": "tavası",
+   "plur": "tavalar"
+  },
+  "çatal": {
+   "gen": "çatalın",
+   "dat": "çatala",
+   "abl": "çataldan",
+   "loc": "çatalda",
+   "acc": "çatalı",
+   "plur": "çatallar"
+  },
+  "bıçak": {
+   "gen": "bıçağın",
+   "dat": "bıçağa",
+   "abl": "bıçaktan",
+   "loc": "bıçakta",
+   "acc": "bıçağı",
+   "plur": "bıçaklar"
+  },
+  "kaşık": {
+   "gen": "kaşığın",
+   "dat": "kaşağa",
+   "abl": "kaşıktan",
+   "loc": "kaşıkta",
+   "acc": "kaşığı",
+   "plur": "kaşıklar"
+  },
+  "çorap": {
+   "gen": "çorabın",
+   "dat": "çoraba",
+   "abl": "çoraptan",
+   "loc": "çorapta",
+   "acc": "çorabı",
+   "plur": "çoraplar"
+  },
+  "ayakkabı": {
+   "gen": "ayakkabının",
+   "dat": "ayakkabıya",
+   "abl": "ayakkabıdan",
+   "loc": "ayakkabıda",
+   "acc": "ayakkabısı",
+   "plur": "ayakkabılar"
+  },
+  "elbise": {
+   "gen": "elbisenin",
+   "dat": "elbiseye",
+   "abl": "elbiseden",
+   "loc": "elbisede",
+   "acc": "elbisesi",
+   "plur": "elbiseler"
+  },
+  "pantolon": {
+   "gen": "pantolonun",
+   "dat": "pantolona",
+   "abl": "pantolondan",
+   "loc": "pantolonda",
+   "acc": "pantolonu",
+   "plur": "pantolonlar"
+  },
+  "gömlek": {
+   "gen": "gömleğin",
+   "dat": "gömleğe",
+   "abl": "gömlekten",
+   "loc": "gömlekte",
+   "acc": "gömleği",
+   "plur": "gömlekler"
+  },
+  "şapka": {
+   "gen": "şapkanın",
+   "dat": "şapkaya",
+   "abl": "şapkadan",
+   "loc": "şapkada",
+   "acc": "şapkası",
+   "plur": "şapkalar"
+  },
+  "gözlük": {
+   "gen": "gözlüğün",
+   "dat": "gözlüğe",
+   "abl": "gözlükten",
+   "loc": "gözlükte",
+   "acc": "gözlüğü",
+   "plur": "gözlükler"
+  },
+  "para": {
+   "gen": "paranın",
+   "dat": "paraya",
+   "abl": "paradan",
+   "loc": "parada",
+   "acc": "parası",
+   "plur": "paralar"
+  },
+  "banka": {
+   "gen": "bankanın",
+   "dat": "bankaya",
+   "abl": "bankadan",
+   "loc": "bankada",
+   "acc": "bankası",
+   "plur": "bankalar"
+  },
+  "kira": {
+   "gen": "kiranın",
+   "dat": "kiraya",
+   "abl": "kiradan",
+   "loc": "kirada",
+   "acc": "kirası",
+   "plur": "kiralar"
+  },
+  "fatura": {
+   "gen": "faturanın",
+   "dat": "faturaya",
+   "abl": "faturadan",
+   "loc": "faturada",
+   "acc": "faturası",
+   "plur": "faturalar"
+  },
+  "mektup": {
+   "gen": "mektubun",
+   "dat": "mektuba",
+   "abl": "mektuptan",
+   "loc": "mektupta",
+   "acc": "mektubu",
+   "plur": "mektuplar"
+  },
+  "kutu": {
+   "gen": "kutunun",
+   "dat": "kutuya",
+   "abl": "kutudan",
+   "loc": "kutuda",
+   "acc": "kutusu",
+   "plur": "kutular"
+  },
+  "şişe": {
+   "gen": "şişenin",
+   "dat": "şişeye",
+   "abl": "şişeden",
+   "loc": "şişede",
+   "acc": "şişesi",
+   "plur": "şişeler"
+  },
+  "bardak": {
+   "gen": "bardağın",
+   "dat": "bardağa",
+   "abl": "bardaktan",
+   "loc": "bardakta",
+   "acc": "bardağı",
+   "plur": "bardaklar"
+  },
+  "tabak": {
+   "gen": "tabakın",
+   "dat": "tabaka",
+   "abl": "tabaktan",
+   "loc": "tabakta",
+   "acc": "tabakı",
+   "plur": "tabaklar"
+  },
+  "kemer": {
+   "gen": "kemerin",
+   "dat": "kemere",
+   "abl": "kemerden",
+   "loc": "kemerde",
+   "acc": "kemeri",
+   "plur": "kemerler"
+  },
+  "okul": {
+   "gen": "okulun",
+   "dat": "okula",
+   "abl": "okuldan",
+   "loc": "okulda",
+   "acc": "okulu",
+   "plur": "okullar"
+  },
+  "üniversite": {
+   "gen": "üniversitenin",
+   "dat": "üniversiteye",
+   "abl": "üniversiteden",
+   "loc": "üniversitede",
+   "acc": "üniversitesi",
+   "plur": "üniversiteler"
+  },
+  "fabrika": {
+   "gen": "fabrikanın",
+   "dat": "fabrikaya",
+   "abl": "fabrikadan",
+   "loc": "fabrikada",
+   "acc": "fabrikası",
+   "plur": "fabrikalar"
+  },
+  "hastane": {
+   "gen": "hastanenin",
+   "dat": "hastaneye",
+   "abl": "hastaneden",
+   "loc": "hastanede",
+   "acc": "hastanesi",
+   "plur": "hastaneler"
+  },
+  "eczane": {
+   "gen": "eczanenin",
+   "dat": "eczaneye",
+   "abl": "eczaneden",
+   "loc": "eczanede",
+   "acc": "eczanesi",
+   "plur": "eczaneler"
+  },
+  "eczacı": {
+   "gen": "eczacının",
+   "dat": "eczacıya",
+   "abl": "eczacıdan",
+   "loc": "eczacıda",
+   "acc": "eczacısı",
+   "plur": "eczacılar"
+  },
+  "market": {
+   "gen": "marketin",
+   "dat": "markete",
+   "abl": "marketten",
+   "loc": "markette",
+   "acc": "marketi",
+   "plur": "marketler"
+  },
+  "metro": {
+   "gen": "metronun",
+   "dat": "metroya",
+   "abl": "metrodan",
+   "loc": "metroda",
+   "acc": "metrosu",
+   "plur": "metrolar"
+  },
+  "otobüs": {
+   "gen": "otobüsün",
+   "dat": "otobüse",
+   "abl": "otobüsten",
+   "loc": "otobüste",
+   "acc": "otobüsü",
+   "plur": "otobüsler"
+  },
+  "tren": {
+   "gen": "trenin",
+   "dat": "trene",
+   "abl": "trenden",
+   "loc": "trende",
+   "acc": "treni",
+   "plur": "trenler"
+  },
+  "uçak": {
+   "gen": "uçağın",
+   "dat": "uçağa",
+   "abl": "uçaktan",
+   "loc": "uçakta",
+   "acc": "uçağı",
+   "plur": "uçaklar"
+  },
+  "gemi": {
+   "gen": "geminin",
+   "dat": "gemiyi",
+   "abl": "gemiden",
+   "loc": "gemide",
+   "acc": "gemisi",
+   "plur": "gemiler"
+  },
+  "köprü": {
+   "gen": "köprünün",
+   "dat": "köprüye",
+   "abl": "köprüden",
+   "loc": "köprüde",
+   "acc": "köprüsü",
+   "plur": "köprüler"
+  },
+  "meydan": {
+   "gen": "meydanın",
+   "dat": "meydana",
+   "abl": "meydandan",
+   "loc": "meydanda",
+   "acc": "meydanı",
+   "plur": "meydanlar"
+  },
+  "orman": {
+   "gen": "ormanın",
+   "dat": "ormana",
+   "abl": "ormandan",
+   "loc": "ormanda",
+   "acc": "ormanı",
+   "plur": "ormanlar"
+  },
+  "bahçe": {
+   "gen": "bahçenin",
+   "dat": "bahçeye",
+   "abl": "bahçeden",
+   "loc": "bahçede",
+   "acc": "bahçesi",
+   "plur": "bahçeler"
+  },
+  "balkon": {
+   "gen": "balkonun",
+   "dat": "balkona",
+   "abl": "balkondan",
+   "loc": "balkonda",
+   "acc": "balkonu",
+   "plur": "balkonlar"
+  },
+  "sokak": {
+   "gen": "sokağın",
+   "dat": "sokağa",
+   "abl": "sokaktan",
+   "loc": "sokakta",
+   "acc": "sokağı",
+   "plur": "sokaklar"
+  },
+  "cadde": {
+   "gen": "caddenin",
+   "dat": "caddeye",
+   "abl": "caddeden",
+   "loc": "caddede",
+   "acc": "caddeyi",
+   "plur": "caddeler"
+  },
+  "müze": {
+   "gen": "müzenin",
+   "dat": "müzeye",
+   "abl": "müzeden",
+   "loc": "müzede",
+   "acc": "müzesi",
+   "plur": "müzeler"
+  },
+  "içim": {
+   "gen": "içimi",
+   "dat": "içime",
+   "abl": "içimden",
+   "acc": "içimi"
+  },
+  "can": {
+   "gen": "canı",
+   "dat": "cana",
+   "abl": "candan",
+   "acc": "canı",
+   "plur": "canlar"
+  },
+  "deri": {
+   "gen": "derisi",
+   "dat": "deriye",
+   "abl": "deriden",
+   "acc": "derisi",
+   "plur": "deriler"
+  },
+  "ruh": {
+   "gen": "ruhu",
+   "dat": "ruha",
+   "abl": "ruhtan",
+   "loc": "ruhunda",
+   "acc": "ruhu",
+   "plur": "ruhlar"
+  },
+  "gönül": {
+   "gen": "gönlü",
+   "dat": "gönle",
+   "abl": "gönülden",
+   "acc": "gönlü",
+   "plur": "gönüller"
+  },
+  "fikir": {
+   "gen": "fikrin",
+   "dat": "fikre",
+   "abl": "fikirden",
+   "loc": "fikirde",
+   "acc": "fikri",
+   "plur": "fikirler"
+  },
+  "huzur": {
+   "gen": "huzuru",
+   "dat": "huzura",
+   "abl": "huzurdan",
+   "acc": "huzuru",
+   "plur": "huzurlar"
+  },
+  "sabır": {
+   "gen": "sabrı",
+   "dat": "sabra",
+   "abl": "sabırdan",
+   "acc": "sabrı",
+   "plur": "sabırlar"
+  },
+  "kar": {
+   "gen": "karı",
+   "dat": "kara",
+   "abl": "kardan",
+   "acc": "karı",
+   "plur": "karlar"
+  },
+  "ses": {
+   "gen": "sesi",
+   "dat": " sese",
+   "abl": "sesten",
+   "loc": "seste",
+   "acc": "sesi",
+   "plur": "sesler"
+  },
+  "nefes": {
+   "gen": "nefesi",
+   "dat": "nefese",
+   "abl": "nefesten",
+   "acc": "nefesi",
+   "plur": "nefesler"
+  },
+  "söz": {
+   "gen": "sözü",
+   "dat": "söze",
+   "abl": "sözden",
+   "loc": "sözde",
+   "acc": "sözü",
+   "plur": "sözler"
+  },
+  "görev": {
+   "gen": "görevin",
+   "dat": "göreve",
+   "abl": "görevden",
+   "loc": "görevde",
+   "acc": "görevi",
+   "plur": "görevler"
+  },
+  "yük": {
+   "gen": "yükü",
+   "dat": "yüke",
+   "abl": "yükten",
+   "loc": "yükte",
+   "acc": "yükü",
+   "plur": "yükler"
+  },
+  "geniş": {
+   "gen": "genişi",
+   "dat": "genişe",
+   "abl": "genişten",
+   "loc": "genişte",
+   "acc": "genişi",
+   "plur": "genişler"
+  },
+  "uzun": {
+   "gen": "uzunu",
+   "dat": "uzuna",
+   "abl": "uzundan",
+   "loc": "uzunda",
+   "acc": "uzunu",
+   "plur": "uzunlar"
+  },
+  "küçük": {
+   "gen": "küçüğün",
+   "dat": "küçüğe",
+   "abl": "küçükten",
+   "loc": "küçükte",
+   "acc": "küçüğü",
+   "plur": "küçükler"
+  },
+  "büyük": {
+   "gen": "büyüğün",
+   "dat": "büyüğe",
+   "abl": "büyükten",
+   "loc": "büyükte",
+   "acc": "büyüğü",
+   "plur": "büyükler"
+  },
+  "yorgun": {
+   "gen": "yorgunu",
+   "dat": "yorguna",
+   "abl": "yorgundan",
+   "acc": "yorgunu",
+   "plur": "yorgunlar"
+  },
+  "kısa": {
+   "gen": "kısası",
+   "dat": "kısaya",
+   "abl": "kısadan",
+   "loc": "kısada",
+   "acc": "kısası",
+   "plur": "kısalar"
+  },
+  "yeni": {
+   "gen": "yeninin",
+   "dat": "yeniye",
+   "abl": "yeniden",
+   "loc": "yende",
+   "acc": "yenisi",
+   "plur": "yeniler"
+  },
+  "kalem": {
+   "gen": "kalemin",
+   "dat": "kaleme",
+   "abl": "kalemden",
+   "loc": "kalemde",
+   "acc": "kalemi",
+   "plur": "kalemler"
+  },
+  "defter": {
+   "gen": "defterin",
+   "dat": "deftere",
+   "abl": "defterden",
+   "loc": "defterde",
+   "acc": "defteri",
+   "plur": "defterler"
+  },
+  "çanta": {
+   "gen": "çantanın",
+   "dat": "çantaya",
+   "abl": "çantadan",
+   "loc": "çantada",
+   "acc": "çantayı",
+   "plur": "çantalar"
+  },
+  "telefon": {
+   "gen": "telefonun",
+   "dat": "telefona",
+   "abl": "telefondan",
+   "loc": "telefonda",
+   "acc": "telefonu",
+   "plur": "telefonlar"
+  },
+  "bilgisayar": {
+   "gen": "bilgisayarın",
+   "dat": "bilgisayara",
+   "abl": "bilgisayardan",
+   "loc": "bilgisayarda",
+   "acc": "bilgisayarı",
+   "plur": "bilgisayarlar"
+  },
+  "anahtar": {
+   "gen": "anahtarın",
+   "dat": "anahtara",
+   "abl": "anahtardan",
+   "loc": "anahtarda",
+   "acc": "anahtarı",
+   "plur": "anahtarlar"
+  },
+  "yaprak": {
+   "gen": "yaprağın",
+   "dat": "yaprağa",
+   "abl": "yapraktan",
+   "loc": "yaprakta",
+   "acc": "yaprağı",
+   "plur": "yapraklar"
+  },
+  "öykü": {
+   "gen": "öykünün",
+   "dat": "öyküye",
+   "abl": "öyküden",
+   "loc": "öyküde",
+   "acc": "öyküyü",
+   "plur": "öyküler"
+  },
+  "şiir": {
+   "gen": "şiirin",
+   "dat": "şiire",
+   "abl": "şiirden",
+   "loc": "şiirde",
+   "acc": "şiiri",
+   "plur": "şiirler"
+  },
+  "umut": {
+   "gen": "umudun",
+   "dat": "umuda",
+   "abl": "umuttan",
+   "loc": "umutta",
+   "acc": "umudu",
+   "plur": "umutlar"
+  },
+  "sevgi": {
+   "gen": "sevginin",
+   "dat": "sevgiye",
+   "abl": "sevgiden",
+   "loc": "sevgide",
+   "acc": "sevgiyi",
+   "plur": "sevgiler"
+  },
+  "korku": {
+   "gen": "korkunun",
+   "dat": "korkuya",
+   "abl": "korkudan",
+   "loc": "korkuda",
+   "acc": "korkuyu",
+   "plur": "korkular"
+  },
+  "rüya": {
+   "gen": "rüyanın",
+   "dat": "rüyaya",
+   "abl": "rüyadan",
+   "loc": "rüyada",
+   "acc": "rüyayı",
+   "plur": "rüyalar"
+  }
+ },
+ "softening_exempt": {
+  "at": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "ad": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "aç": [
+   "acc",
+   "gen"
+  ],
+  "top": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "saç": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "ip": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "sap": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "koç": [
+   "acc",
+   "gen",
+   "dat"
+  ],
+  "açı": [
+   "acc",
+   "gen"
+  ]
+ },
+ "no_buffer": {
+  "göz": [
+   "gen",
+   "dat",
+   "acc"
+  ],
+  "süt": [
+   "dat",
+   "gen",
+   "acc"
+  ],
+  "su": [
+   "acc"
+  ]
+ },
+ "double_final": {
+  "oğul": "oğullar",
+  "omuz": "omuzlar"
+ },
+ "repair": {
+  "Ã§iÃ§lÃ¼k": "şişlük",
+  "Ä±": "ı"
+ }
+}
