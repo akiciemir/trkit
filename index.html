@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trkit: Turkish text for JavaScript</title>
+<meta name="description" content="trkit-aea is a zero-dependency npm package for Turkish casing, slugs, noun suffixes, search keys and mojibake repair in Node.js and TypeScript.">
+<link rel="canonical" href="https://trkit.js.org/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317338f'/><circle cx='16' cy='8' r='3.6' fill='%2354d3c8'/><rect x='13' y='14' width='6' height='13' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+:root{--cobalt:#17338f;--deep:#0f2468;--turquoise:#54d3c8;--teal:#0b6f69;--tulip:#ff9d8a;--tile:#eaf0fa;--ink:#13204d;--code:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--turquoise);outline-offset:3px}
+code,pre{font-family:var(--code);font-size:.9em}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:clamp(1.25rem,5vw,3rem)}
+.top{background:var(--cobalt);color:#fff;padding-block:1.5rem clamp(3rem,7vw,5.5rem)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;align-items:baseline}
+nav b{font-size:1.5rem;margin-right:auto}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.025em;font-weight:600;max-width:17ch;margin:clamp(2.5rem,7vw,5rem) 0 1rem;text-wrap:balance}
+.lede{max-width:56ch;margin:0 0 2.5rem;color:#dbe4ff}
+.type label{display:block;margin-bottom:.5rem}
+.type input{width:100%;font:600 clamp(1.7rem,6vw,3.75rem)/1.2 "Familjen Grotesk",system-ui,sans-serif;color:#fff;background:var(--deep);border:0;border-bottom:4px solid var(--turquoise);border-radius:.5rem .5rem 0 0;padding:.35em .45em}
+.pair{display:grid;grid-template-columns:auto 1fr;gap:.6rem 2rem;align-items:baseline;margin:1.75rem 0 0}
+.pair dt{font-family:var(--code);font-size:.95rem;color:#dbe4ff}
+.pair dd{margin:0;font-weight:600;font-size:clamp(1.5rem,5vw,3rem);line-height:1.25;overflow-wrap:anywhere;min-height:1.25em}
+.pair mark{background:none;color:var(--tulip);text-decoration:underline wavy .06em;text-underline-offset:.18em}
+.pair .ok mark{color:var(--turquoise);text-decoration:none}
+.verdict{margin:1.25rem 0 0;min-height:1.6em}
+section{padding-block:clamp(2.75rem,6vw,4.5rem)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 .75rem}
+section>p,.wrap>p{max-width:62ch}
+.tint{background:var(--tile)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:1.5rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1.5rem .7rem 0;border-bottom:1px solid #c6d2ea}
+thead th{font-weight:600}
+tbody th{font-weight:400;white-space:nowrap}
+.out td{overflow-wrap:anywhere;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.5rem 2.5rem;margin-top:1.5rem}
+.two>*{min-width:0}
+pre{background:var(--deep);color:#eef3ff;margin:0;padding:1.1rem 1.25rem;border-radius:.5rem;overflow-x:auto;line-height:1.65}
+pre i{font-style:normal;color:var(--turquoise)}
+h3{font-size:1.125rem;margin:0 0 .5rem}
+.install{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.25rem}
+.install code{background:var(--tile);padding:.55rem .9rem;border-radius:.4rem;font-size:1.05rem}
+button{font:600 1rem "Familjen Grotesk",system-ui,sans-serif;color:#fff;background:var(--cobalt);border:0;border-radius:.4rem;padding:.65rem 1rem;cursor:pointer}
+button:hover{background:var(--deep)}
+footer{background:var(--deep);color:#dbe4ff;padding-block:2rem}
+footer p{margin:.25rem 0;max-width:none}
+@media(max-width:38rem){.pair{grid-template-columns:1fr;gap:.1rem}.pair dd{margin-bottom:.9rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav aria-label="Project">
+    <b>trkit</b>
+    <a href="#install">Install</a>
+    <a href="#api">API</a>
+    <a href="https://www.npmjs.com/package/trkit-aea">npm</a>
+    <a href="https://github.com/akiciemir/trkit">GitHub</a>
+  </nav>
+  <h1>Turkish text that survives JavaScript</h1>
+  <p class="lede">Turkish has two letters where English has one: dotted i/İ and dotless ı/I. <code>toLowerCase()</code> only knows the English pair, so names, slugs and search keys break without an error. <code>toLocaleLowerCase('tr')</code> covers plain lowercasing. trkit also covers titles, slugs, suffixes and search.</p>
+  <div class="type">
+    <label for="text">Type some Turkish text</label>
+    <input id="text" value="Isparta'da IŞIK" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" lang="tr">
+  </div>
+  <dl class="pair">
+    <dt>text.toLowerCase()</dt><dd id="native" lang="tr">isparta'da işik</dd>
+    <dt>lower(text)</dt><dd id="fixed" class="ok" lang="tr">ısparta'da ışık</dd>
+  </dl>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>The same text through the other functions</h2>
+  <p>This page runs the published package source in your browser. Change the text above and the results follow.</p>
+  <table class="out"><thead><tr><th>Call</th><th>Result</th></tr></thead><tbody id="results"></tbody></table>
+  <noscript><p>Turn on JavaScript to run the package here. The examples below show fixed results.</p></noscript>
+</div></section>
+
+<section class="tint" id="install"><div class="wrap">
+  <h2>Install from npm</h2>
+  <p>The package has no runtime dependencies. It needs Node.js 20 or later, works with <code>import</code> and <code>require</code>, and includes TypeScript types.</p>
+  <div class="install"><code id="cmd">npm install trkit-aea</code><button type="button" id="copy">Copy</button></div>
+  <div class="two">
+    <div><h3>ES modules and TypeScript</h3>
+<pre tabindex="0"><code>import { lower, title, slug } from 'trkit-aea';
+
+lower('ISPARTA');
+<i>// 'ısparta'</i>
+title("ankara'nın kitapları");
+<i>// "Ankara'nın Kitapları"</i>
+slug('Çığlık Şöleni 2026!');
+<i>// 'ciglik-soleni-2026'</i></code></pre></div>
+    <div><h3>CommonJS</h3>
+<pre tabindex="0"><code>const trkit = require('trkit-aea');
+
+trkit.fixMojibake('Ã§iÃ§ek');
+<i>// 'çiçek'</i>
+trkit.suffix('Ankara', 'abl');
+<i>// "Ankara'dan"</i>
+trkit.numwords(45);
+<i>// 'kırk beş'</i></code></pre></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Search that finds what people typed</h2>
+  <p>A query for “ışık” should match “IŞIK”, “Işık” and “isik”. <code>searchKey</code> gives all of them the same key, so you can store it next to the original text and compare keys.</p>
+  <pre tabindex="0"><code>import { searchKey, searchTokens, meilisearchPreset } from 'trkit-aea';
+
+searchKey('IŞIK') === searchKey('isik');
+<i>// true</i>
+searchTokens("İstanbul'da");
+<i>// [["İstanbul'da", "istanbul'da", 'istan']]</i>
+meilisearchPreset();
+<i>// settings object for a Meilisearch index</i></code></pre>
+</div></section>
+
+<section class="tint" id="api"><div class="wrap">
+  <h2>API</h2>
+  <p>Options are the last argument and are optional. A value that is not a string throws <code>TypeError</code>.</p>
+  <div class="scroll"><table><thead><tr><th>Task</th><th>Functions</th></tr></thead><tbody>
+    <tr><th>Change case</th><td><code>lower(s)</code> <code>upper(s)</code> <code>title(s)</code> <code>casefold(s)</code></td></tr>
+    <tr><th>Clean and normalize</th><td><code>clean(s, opts)</code> <code>normalize(s, opts)</code> <code>fold(s, opts)</code> <code>nfc(s)</code> <code>nfd(s)</code></td></tr>
+    <tr><th>Make a URL slug</th><td><code>slug(s, { maxLen: 40 })</code></td></tr>
+    <tr><th>Repair broken encoding</th><td><code>fixMojibake(s)</code></td></tr>
+    <tr><th>Restore Turkish letters</th><td><code>deasciify(s)</code></td></tr>
+    <tr><th>Add noun suffixes</th><td><code>suffix(word, kind, opts)</code> <code>numwords(n)</code></td></tr>
+    <tr><th>Split and stem words</th><td><code>tokenize(s)</code> <code>stem(word)</code></td></tr>
+    <tr><th>Build search keys</th><td><code>searchKey(t)</code> <code>searchTokens(text)</code> <code>stemF5(t)</code> <code>meilisearchPreset()</code></td></tr>
+  </tbody></table></div>
+  <p>The <a href="https://github.com/akiciemir/trkit/blob/main/packages/js/README.md">package README</a> lists the options and known limits. The <a href="https://github.com/akiciemir/trkit/tree/main/docs/spec">written spec</a> defines each rule, and its test vectors run in CI.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>trkit is open source under Apache-2.0. <a href="licenses.txt">Third-party licenses</a></p>
+  <p>Made by <a href="https://github.com/akiciemir">Emir Akıcı</a>. <a href="https://github.com/akiciemir/trkit/issues">Report a problem</a></p>
+</div></footer>
+
+<script src="trkit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const calls = ['upper', 'title', 'casefold', 'slug', 'searchKey', 'searchTokens'];
+const cells = calls.map(name => {
+  const row = $('results').insertRow();
+  const head = document.createElement('th');
+  head.scope = 'row';
+  head.innerHTML = `<code>${name}(text)</code>`;
+  row.append(head);
+  return row.insertCell();
+});
+
+function paint(target, chars, other) {
+  target.replaceChildren(...chars.map((c, i) => {
+    if (c === other[i]) return c;
+    const mark = document.createElement('mark');
+    mark.textContent = c;
+    return mark;
+  }));
+}
+
+function run() {
+  const text = $('text').value.normalize('NFC');
+  const chars = [...text];
+  const native = chars.map(c => c.toLowerCase());
+  const fixed = chars.map(c => trkit.lower(c));
+  paint($('native'), native, fixed);
+  paint($('fixed'), fixed, native);
+  const wrong = native.filter((c, i) => c !== fixed[i]).length;
+  $('verdict').textContent = !text ? 'Type a word to compare the two results.'
+    : wrong ? `toLowerCase() gets ${wrong} ${wrong === 1 ? 'letter' : 'letters'} wrong here.`
+    : 'Both results match. Try a word with a capital I or İ.';
+  calls.forEach((name, i) => {
+    const value = trkit[name](text);
+    cells[i].textContent = typeof value === 'string' ? value : value.map(t => t[2]).join(', ');
+  });
+}
+$('text').addEventListener('input', run);
+run();
+
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('cmd').textContent);
+    $('copy').textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren($('cmd'));
+    $('copy').textContent = 'Selected, press Ctrl+C';
+  }
+  setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000);
+});
+</script>
+</body>
+</html>
