@@ -1,0 +1,26 @@
+{
+  "spec": "1.0.0",
+  "unicode": "16.0.0",
+  "module": "slug",
+  "note": "Golden vectors for spec/02-normalize.md section 4.",
+  "cases": [
+    {"fn": "slug", "in": "Çığlık Şöleni 2026!", "out": "ciglik-soleni-2026"},
+    {"fn": "slug", "in": "IŞIK İSTANBUL", "out": "isik-istanbul"},
+    {"fn": "slug", "in": "  Türkçe   metin  ", "out": "turkce-metin"},
+    {"fn": "slug", "in": "İstanbul'da yağmur", "out": "istanbulda-yagmur", "note": "the apostrophe is dropped, not turned into a separator"},
+    {"fn": "slug", "in": "---", "out": ""},
+    {"fn": "slug", "in": "ŞÖLENİ", "out": "soleni"},
+    {"fn": "slug", "in": "", "out": ""},
+    {"fn": "slug", "in": "Çağrı Düğmesi", "out": "cagri-dugmesi"},
+    {"fn": "slug", "in": "Türkçe Ğ Ü Ş İ Ö Ç", "out": "turkce-g-u-s-i-o-c"},
+    {"fn": "slug", "in": "a--b__c", "out": "a-b-c", "note": "underscores are separators too"},
+    {"fn": "slug", "in": "file.txt", "out": "file-txt"},
+    {"fn": "slug", "in": "file.txt", "out": "file.txt", "opts": {"keep": "."}},
+    {"fn": "slug", "in": "file_txt-2026", "out": "file_txt-2026", "opts": {"keep": "_-"}},
+    {"fn": "slug", "in": "a b c", "out": "a_b_c", "opts": {"sep": "_"}},
+    {"fn": "slug", "in": "uzun başlık metni", "out": "uzun", "opts": {"max_len": 8}, "note": "cut at the last separator inside the limit"},
+    {"fn": "slug", "in": "ab", "out": "", "opts": {"min_len": 3}},
+    {"fn": "slug", "in": "a\u202eb", "out": "ab", "opts": {"directions": true}, "note": "clean options are forwarded to slug"},
+    {"fn": "slug", "in": "İstanbul'da", "out": "istanbul'da", "opts": {"keep": "'"}, "note": "keep='\\'' ile kesme işareti korunur"}
+  ]
+}

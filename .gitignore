@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node (JS port)
+node_modules/
+
+# Go
+*.test
+
+# Java
+target/
+
+# PHP
+vendor/
+
+# Benchmark / corpus scratch (never committed, see docs/PLAN.md 10.1)
+bench/_cache/
+data/corpus/full.tr.txt
+*.parquet
+# Rust
+packages/rust/target/
+
+# Ruby
+*.gem
+
+# .NET (C# port)
+packages/csharp/**/bin/
+packages/csharp/**/obj/
+*.nupkg

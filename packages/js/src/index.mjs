@@ -1,0 +1,38 @@
+import trkit from './index.cjs';
+
+export const {
+  APOSTROPHES,
+  SPEC_VERSION,
+  SUFFIX_KINDS,
+  UNICODE_VERSION,
+  abbreviations,
+  canonicalKind,
+  casefold,
+  clean,
+  dataManifest,
+  dataPath,
+  deasciify,
+  exceptions,
+  fixMojibake,
+  fold,
+  letters,
+  loadExceptions,
+  lower,
+  meilisearchPreset,
+  nfc,
+  nfd,
+  normalize,
+  numwords,
+  searchKey,
+  searchTokens,
+  slug,
+  stem,
+  stemF5,
+  stopwords,
+  suffix,
+  title,
+  tokenize,
+  upper,
+} = trkit;
+
+export default trkit;
