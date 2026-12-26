@@ -15,7 +15,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.2em}
-:focus-visible{outline:3px solid var(--turquoise);outline-offset:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.top :focus-visible,footer :focus-visible{outline-color:var(--turquoise)}
 code,pre{font-family:var(--code);font-size:.9em}
 .wrap{max-width:68rem;margin:0 auto;padding-inline:clamp(1.25rem,5vw,3rem)}
 .top{background:var(--cobalt);color:#fff;padding-block:1.5rem clamp(3rem,7vw,5.5rem)}
@@ -52,7 +53,7 @@ button{font:600 1rem "Familjen Grotesk",system-ui,sans-serif;color:#fff;backgrou
 button:hover{background:var(--deep)}
 footer{background:var(--deep);color:#dbe4ff;padding-block:2rem}
 footer p{margin:.25rem 0;max-width:none}
-@media(max-width:38rem){.pair{grid-template-columns:1fr;gap:.1rem}.pair dd{margin-bottom:.9rem}}
+@media(max-width:38rem){.pair{grid-template-columns:1fr;gap:.1rem}.pair dd{margin-bottom:.9rem}tbody th{white-space:normal}}
 </style>
 </head>
 <body>
@@ -156,7 +157,9 @@ const cells = calls.map(name => {
   head.scope = 'row';
   head.innerHTML = `<code>${name}(text)</code>`;
   row.append(head);
-  return row.insertCell();
+  const cell = row.insertCell();
+  cell.lang = 'tr';
+  return cell;
 });
 
 function paint(target, chars, other) {
