@@ -1,0 +1,29 @@
+{
+    "name": "akiciemir/trkit",
+    "description": "Turkish text hygiene for PHP: casing, normalisation, suffixes, numbers and search keys.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/akiciemir/trkit",
+    "keywords": [
+        "turkish",
+        "i18n",
+        "unicode",
+        "nfc",
+        "slug",
+        "suffix",
+        "search"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "TrKit\\": "packages/php/src/"
+        }
+    },
+    "scripts": {
+        "test": "@php packages/php/tests/run.php",
+        "conformance": "@php packages/php/conformance/run.php"
+    }
+}

@@ -1,0 +1,17 @@
+# Abbreviation readings. If an abbreviation is listed here, its reading comes
+# from this table; otherwise an all-ASCII-uppercase word is read with the letter
+# names in letters.toml (spec 03 section 7).
+# Normative format: docs/spec/05-data.md section 4.
+schema = 1
+spec   = "1.0.0"
+
+[abbr]
+"TBMM" = "te be me me"
+"NATO" = "nato"
+"ABD"  = "amerikan birleşik devletleri"
+"TC"   = "te ce"
+"IBM"  = "ay bi em"
+"Dr"   = "doktor"
+"Prof" = "profesör"
+"Ç"    = "çe"
+"Ö"    = "ö"

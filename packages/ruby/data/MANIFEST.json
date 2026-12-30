@@ -1,0 +1,27 @@
+{
+  "spec": "1.0.0",
+  "unicode": "16.0.0",
+  "generated": "2026-10-15T00:00:00Z",
+  "files": [
+    {
+      "path": "exceptions.toml",
+      "sha256": "1fbda728fb82a77af689853bd0f9d56e7e9563fb085106f58346142be414862c",
+      "bytes": 29764
+    },
+    {
+      "path": "abbreviations.toml",
+      "sha256": "a1204dec3f5c4b1f998201bf187608156902ae5229f662638eb354e1f6de1d85",
+      "bytes": 479
+    },
+    {
+      "path": "letters.toml",
+      "sha256": "94b41dda7461d77d3d6f2123b37b5989395d5eca514845935b8def66c2812f6c",
+      "bytes": 522
+    },
+    {
+      "path": "stopwords.tr.toml",
+      "sha256": "7d3a65ececd0a1bd3e80be3bf89cc6e7127496062c705324145333dadd542cae",
+      "bytes": 2021
+    }
+  ]
+}

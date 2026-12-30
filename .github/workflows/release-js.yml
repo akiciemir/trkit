@@ -1,0 +1,42 @@
+name: release-js
+
+on:
+  push:
+    tags: ["js-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: tag version equals package version
+        run: |
+          tag="${GITHUB_REF_NAME#js-v}"
+          pkg=$(node -p "require('./packages/js/package.json').version")
+          echo "tag=$tag package=$pkg"
+          test "$tag" = "$pkg"
+
+      - name: unit tests
+        working-directory: packages/js
+        run: npm test
+
+      - name: conformance
+        working-directory: packages/js
+        run: npm run conformance
+
+      - name: publish to npm
+        working-directory: packages/js
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
