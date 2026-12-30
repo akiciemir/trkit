@@ -1,0 +1,36 @@
+name: release-go
+
+on:
+  push:
+    tags: ["go-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: false
+
+      - name: unit tests
+        working-directory: packages/go
+        run: go test ./...
+
+      - name: conformance
+        working-directory: packages/go
+        run: go run ./cmd/conformance --data data
+
+      # The module lives in packages/go, so its versions are tags named
+      # packages/go/vX.Y.Z on this repository; go-vX.Y.Z is mirrored to that.
+      - name: tag packages/go/vX.Y.Z for the Go module proxy
+        run: |
+          git tag "packages/go/v${GITHUB_REF_NAME#go-v}" "$GITHUB_SHA"
+          git push origin "packages/go/v${GITHUB_REF_NAME#go-v}"
